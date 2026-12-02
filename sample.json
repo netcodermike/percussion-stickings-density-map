@@ -1,0 +1,4 @@
+{
+  "pattern": "| R l r L r r R r | r r L - R l L - | l l L l R - r L |",
+  "steps_per_bar": 8
+}
