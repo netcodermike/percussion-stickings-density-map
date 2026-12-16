@@ -46,7 +46,8 @@ def analyze(payload):
         counts.append(record)
     played = totals["left"] + totals["right"]
     totals["right_pct"] = round(100 * totals["right"] / played, 2) if played else None
-    return {"steps_per_bar": size, "bars": counts, "totals": totals, "longest_runs": longest}
+    return {"accent_pct": round(100 * totals["accents"] / played, 2) if played else None,
+            "steps_per_bar": size, "bars": counts, "totals": totals, "longest_runs": longest}
 
 
 def render(report):
@@ -70,7 +71,7 @@ def main():
     parser.add_argument("--json", action="store_true", help="write the full report as JSON")
     args = parser.parse_args()
     try:
-        report = analyze(json.loads(args.file.read_text(encoding="utf-8")))
+        report = analyze(json.loads(args.file.read_text(encoding="utf-8-sig")))
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     print(json.dumps(report, indent=2) if args.json else render(report))

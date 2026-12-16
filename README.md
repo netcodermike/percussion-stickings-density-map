@@ -18,3 +18,7 @@ Set pattern to a string with bars separated by | and set steps_per_bar to the nu
 The report gives hand counts, accent positions, and stroke density by bar. Repeated strokes carry across bar lines and a rest ends a run. Positions use one-based bar and step numbers, with the first run winning a tie.
 
 Run `python check.py` to verify the bundled sample and edge cases.
+
+## Additional JSON output
+
+Calculates accented strokes as a percentage of all played strokes, excluding rests. Look for `accent_pct` in the JSON report. Input files can include a UTF-8 byte order mark.

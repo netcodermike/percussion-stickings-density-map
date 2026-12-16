@@ -39,3 +39,25 @@ rejects('{"pattern":"R L r | l l l l", "steps_per_bar":4}', "bad.json")
 rejects('{"pattern":"rX", "steps_per_bar":2}', "bad.json")
 
 print("Sample and edge cases passed.")
+
+
+def check_accent_pct():
+    import json
+    from pathlib import Path
+    import subprocess
+    import sys
+    from tempfile import TemporaryDirectory
+
+    folder = Path(__file__).resolve().parent
+    data = json.loads((folder / "sample.json").read_text(encoding="utf-8"))
+    data["pattern"] = "| R l - - r L - - |"
+    with TemporaryDirectory() as temp:
+        path = Path(temp) / "case.json"
+        path.write_text(json.dumps(data), encoding="utf-8-sig")
+        result = subprocess.run([sys.executable, "app.py", str(path), "--json"], cwd=folder,
+                                check=True, capture_output=True, timeout=30)
+        report = json.loads(result.stdout)
+        assert report["accent_pct"] == 50, report
+
+
+check_accent_pct()
